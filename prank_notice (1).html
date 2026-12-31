@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Системное уведомление</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#080808;color:#fff}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#notice{background:radial-gradient(circle at center,#321010,#080808 68%)}
+#notice h1{font-size:clamp(38px,9vw,76px);letter-spacing:3px;color:#ff3030;text-shadow:0 0 24px #f00;margin:0 0 18px;animation:pulse 1s infinite alternate}
+#notice p{font-size:clamp(17px,4vw,23px);color:#ddd}
+.small{font-size:13px!important;color:#999!important;margin-top:38px}
+#fake{display:none;background:#0878c9;align-items:flex-start;justify-content:flex-start;text-align:left;padding:9vh 10vw}
+.bsod{max-width:850px}.face{font-size:clamp(70px,15vw,120px);line-height:1;margin-bottom:24px}.bsod h2{font-size:clamp(22px,5vw,34px);font-weight:400;line-height:1.35}.bsod p{font-size:17px;line-height:1.5}.progress{margin-top:35px;font-size:15px}
+#reveal{display:none;background:#101010;flex-direction:column}#reveal h1{font-size:clamp(36px,9vw,70px);color:#7dff9a}#reveal p{font-size:20px;color:#ddd}
+@keyframes pulse{from{opacity:.65;transform:scale(.98)}to{opacity:1;transform:scale(1.02)}}
+</style>
+</head>
+<body>
+<section class="screen" id="notice"><div><h1>ВАС ЗАМЕТИЛИ</h1><p>Обнаружена подозрительная активность…</p><p>Идёт проверка системы</p><p class="small">Демонстрационный экран. Ничего не загружается и не изменяется.</p></div></section>
+<section class="screen" id="fake"><div class="bsod"><div class="face">:(</div><h2>На вашем устройстве возникла проблема, и его необходимо перезапустить.</h2><p>Это демонстрация фальшивого системного экрана.</p><div class="progress" id="count">Автоматическое завершение через 15 секунд…</div></div></section>
+<section class="screen" id="reveal"><div><h1>АХАХА, ЭТО ПРАНК 😈</h1><p>С телефоном всё в порядке. Тебя просто разыграли.</p></div></section>
+<script>
+const notice=document.getElementById('notice'),fake=document.getElementById('fake'),reveal=document.getElementById('reveal'),count=document.getElementById('count');
+setTimeout(()=>{notice.style.display='none';fake.style.display='flex';let left=15;count.textContent=`Автоматическое завершение через ${left} секунд…`;const timer=setInterval(()=>{left--;count.textContent=`Автоматическое завершение через ${left} секунд…`;if(left<=0){clearInterval(timer);fake.style.display='none';reveal.style.display='flex';}},1000);},4500);
+</script>
+</body>
+</html>
